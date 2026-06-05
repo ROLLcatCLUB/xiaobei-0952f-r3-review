@@ -1,0 +1,27 @@
+{
+  "package": "existing_workbench_teacher_experience_review_0952F_R3.zip",
+  "stage_id": "0952F_R3_EXISTING_WORKBENCH_TEACHER_EXPERIENCE_REVIEW",
+  "final_status": "TEACHER_EXPERIENCE_REVIEW_READY",
+  "zip_entry_count": 6,
+  "entries": [
+    "docs/reviews/existing_workbench_teacher_experience_review_0952F_R3.md",
+    "docs/reviews/existing_workbench_teacher_experience_review_0952F_R3.json",
+    "docs/reviews/existing_workbench_teacher_action_matrix_0952F_R3.json",
+    "docs/audit/existing_workbench_teacher_experience_review_0952F_R3_report.md",
+    "docs/audit/existing_workbench_teacher_experience_review_0952F_R3_result.json",
+    "scripts/validate_existing_workbench_teacher_experience_review_0952F_R3.py"
+  ],
+  "forbidden_entries_absent": true,
+  "forbidden_entry_rules": [
+    "no frontend",
+    "no backend",
+    "no provider",
+    "no memory",
+    "no endpoint",
+    "no server deploy files",
+    "no .env",
+    "no token",
+    "no secret"
+  ],
+  "caveat": "teacher manual experience review gate only; not product acceptance and not seal"
+}

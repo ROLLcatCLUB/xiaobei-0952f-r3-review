@@ -1,0 +1,105 @@
+{
+  "stage_id": "0952F_R3_EXISTING_WORKBENCH_TEACHER_EXPERIENCE_REVIEW",
+  "stage_type": "teacher_manual_experience_review_gate_only",
+  "previous_stage": "0952F_R2_R2_EXISTING_WORKBENCH_COMPONENT_GRID_VISIBLE_INJECTION_SMOKE",
+  "previous_status": "EXISTING_WORKBENCH_COMPONENT_GRID_VISIBLE_INJECTION_SMOKE_PASS",
+  "review_basis": [
+    "docs/audit/existing_workbench_component_grid_visible_injection_smoke_0952F_R2_R2_result.json",
+    "docs/audit/existing_workbench_component_grid_visible_injection_smoke_0952F_R2_R2_report.md",
+    "docs/audit/screenshots/0952F_R2_R2_component_grid_visible_injection_smoke.png",
+    "docs/audit/screenshots/0952F_R2_R2_component_grid_visible_injection_dom_evidence.json",
+    "frontend/workbench/index.html",
+    "frontend/workbench/agent_output_to_existing_workbench_adapter_0952F_R1.js",
+    "frontend/workbench/fixtures/agent_output_workbench_cards_0952D.js"
+  ],
+  "review_dimensions": {
+    "teacher_first_impression": {
+      "rating": "usable_prototype",
+      "finding": "页面已经呈现左侧小备对话、右侧结构化卡片的工作台形态，能让老师理解这是一个可继续协作的备课空间。"
+    },
+    "visible_card_readability": {
+      "rating": "pass_with_density_risk",
+      "finding": "12 张卡标题、摘要、来源、可编辑字段都可见；卡片内容可读，但连续 12 卡会造成较高扫读压力。"
+    },
+    "card_density_and_scroll_cost": {
+      "rating": "needs_refinement",
+      "finding": "右侧卡片数量多、按钮多，滚动成本偏高；应增加折叠、分组、当前推荐卡和已确认/待确认过滤。"
+    },
+    "left_chat_followup_value": {
+      "rating": "pass",
+      "finding": "左侧追问能围绕学生基础、中国画材料经验、设色难度继续协作，比单纯展示教案更像小备。"
+    },
+    "teacher_action_clarity": {
+      "rating": "mixed",
+      "finding": "采纳、追问、锁定、暂不采用容易理解；精修、回填上下文、标记为待确认需要更教师化解释。"
+    },
+    "regenerate_blocking_understandability": {
+      "rating": "pass_with_copy_issue",
+      "finding": "重生成阻断有效，教师能看到当前不调用 provider；但文案里的 regenerate_blocked_prototype 过于工程化。"
+    },
+    "lock_and_accept_workflow": {
+      "rating": "prototype_ready",
+      "finding": "采纳和锁定已能表达教师确认意图，但缺少整版采纳、局部锁定后的视觉状态聚合和撤销入口。"
+    },
+    "context_backfill_understandability": {
+      "rating": "needs_teacher_copy",
+      "finding": "回填上下文对产品内部有意义，但教师可能不清楚会影响什么，应改成“作为后续修改依据”。"
+    },
+    "xiaobei_style_fit": {
+      "rating": "partially_fit",
+      "finding": "左侧追问和右侧工作卡开始有小备协作感；但按钮、状态和卡片语言仍偏工程化，尚未形成完整教师陪伴感。"
+    },
+    "workbench_loop_readiness": {
+      "rating": "ready_for_interaction_refinement",
+      "finding": "可见、可点、可记录事件已成立；下一步应打磨教师动作闭环和运行时交互，而不是直接接真实 provider。"
+    },
+    "must_fix_before_provider": [
+      "把 regenerate_blocked_prototype 等工程文案改成教师可懂的提示。",
+      "明确精修、回填上下文、待确认的教师侧含义和后果。",
+      "降低 12 卡同时展开的密度，增加分组、折叠、优先级和当前建议动作。",
+      "让采纳、锁定、暂不采用后的状态变化更明显，并支持撤销。",
+      "区分“本地 Agent 输出卡片”和“将来真实生成卡片”，避免老师误以为已连接实时 AI。"
+    ],
+    "must_fix_before_teacher_trial": [
+      "去掉或隐藏工程化状态词，例如 draft、needs_confirmation、prototype。",
+      "将按钮排序改成教师最常用动作优先：采纳、追问、精修、锁定，其余放入更多菜单。",
+      "增加首屏摘要和“建议先处理这 3 张卡”的引导。",
+      "解释重生成暂不可用的原因，并提示下一步可以先追问或精修。",
+      "处理现有 workbench API/CORS/404/501 噪声，至少在教师试用时不暴露为异常体验。"
+    ]
+  },
+  "overall_teacher_experience_conclusion": "体验雏形成立，已从注入演示进入可被老师操作的小备备课协作台原型；但还需要 runtime interaction refinement，不能直接 seal，也不宜直接接 provider。",
+  "xiaobei_like_parts": [
+    "左侧小备会继续追问学生基础和材料经验。",
+    "右侧把真实 Agent 输出拆成可操作卡片，而不是只给一篇教案。",
+    "教师能对每张卡做采纳、追问、锁定和暂不采用。",
+    "重生成在未接 provider 前被阻断，边界清楚。",
+    "卡片包含来源和可编辑字段，有工作台感。"
+  ],
+  "not_xiaobei_like_parts": [
+    "状态词和按钮文案仍偏工程化。",
+    "12 张卡同时展开，扫读和滚动成本较高。",
+    "缺少小备主动推荐下一步该处理哪张卡。",
+    "没有形成完整的采纳后聚合、撤销、整版确认闭环。",
+    "仍未接知识库、课堂系统和真实 provider，因此不能评价正式生成体验。"
+  ],
+  "provider_called": false,
+  "backend_modified": false,
+  "endpoint_created": false,
+  "memory_read": false,
+  "memory_write": false,
+  "feishu_writeback": false,
+  "formal_scoring": false,
+  "formal_export": false,
+  "server_deploy": false,
+  "seal_performed": false,
+  "seal_allowed": false,
+  "component_grid_visible_cards_confirmed": true,
+  "teacher_experience_review_created": true,
+  "teacher_action_matrix_created": true,
+  "xiaobei_style_reviewed": true,
+  "workbench_loop_reviewed": true,
+  "manual_decision_required": true,
+  "final_status": "TEACHER_EXPERIENCE_REVIEW_READY",
+  "recommended_next_stage": "0952F_R4_EXISTING_WORKBENCH_RUNTIME_INTERACTION_REFINEMENT"
+}

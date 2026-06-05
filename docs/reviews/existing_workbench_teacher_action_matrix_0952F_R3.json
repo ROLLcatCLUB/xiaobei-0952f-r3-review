@@ -1,0 +1,70 @@
+{
+  "stage_id": "0952F_R3_EXISTING_WORKBENCH_TEACHER_EXPERIENCE_REVIEW",
+  "action_matrix": [
+    {
+      "action": "采纳",
+      "teacher_meaning": "这张卡当前方向可以先收下。",
+      "prototype_behavior": "记录 teacher_card_action，卡片状态可变为 accepted。",
+      "clarity": "high",
+      "risk": "缺少整版采纳后的汇总提示。",
+      "recommended_refinement": "显示“已采纳，仍可撤销”，并在顶部汇总已采纳卡数。"
+    },
+    {
+      "action": "精修",
+      "teacher_meaning": "这张卡需要小备继续改得更具体。",
+      "prototype_behavior": "记录精修意图，不调用 provider。",
+      "clarity": "medium",
+      "risk": "教师可能以为会立即重新生成。",
+      "recommended_refinement": "改成“提出精修要求”，并弹出一句追问或输入槽。"
+    },
+    {
+      "action": "追问",
+      "teacher_meaning": "让小备围绕这张卡问我关键条件。",
+      "prototype_behavior": "左侧 chatStream 出现对应追问。",
+      "clarity": "high",
+      "risk": "追问结果尚未沉淀成卡片字段变化。",
+      "recommended_refinement": "追问后把教师回答同步到卡片待确认字段。"
+    },
+    {
+      "action": "重生成",
+      "teacher_meaning": "希望小备重新生成这张卡。",
+      "prototype_behavior": "阻断为 regenerate_blocked_prototype，不调用 provider。",
+      "clarity": "medium",
+      "risk": "工程词会削弱教师体验。",
+      "recommended_refinement": "改为“当前未接真实生成，先记录重写意图”。"
+    },
+    {
+      "action": "锁定",
+      "teacher_meaning": "这张卡不要再被后续修改覆盖。",
+      "prototype_behavior": "可设置 lock_state。",
+      "clarity": "high",
+      "risk": "锁定后缺少显眼视觉标记和解锁入口。",
+      "recommended_refinement": "增加锁定徽标、解锁按钮和顶部锁定计数。"
+    },
+    {
+      "action": "回填上下文",
+      "teacher_meaning": "把这张卡作为后续修改依据。",
+      "prototype_behavior": "写入 runtime context/action event。",
+      "clarity": "low",
+      "risk": "教师不理解“上下文”会影响什么。",
+      "recommended_refinement": "改名为“作为后续依据”，并展示会影响哪些卡。"
+    },
+    {
+      "action": "标记为待确认",
+      "teacher_meaning": "这张卡暂时保留，之后再决定。",
+      "prototype_behavior": "状态改为 needs_confirmation。",
+      "clarity": "medium",
+      "risk": "和未处理状态区分不明显。",
+      "recommended_refinement": "合并进更多菜单，或者改成“稍后确认”。"
+    },
+    {
+      "action": "暂不采用",
+      "teacher_meaning": "这张卡当前不用。",
+      "prototype_behavior": "状态可变为 rejected。",
+      "clarity": "high",
+      "risk": "缺少恢复入口。",
+      "recommended_refinement": "增加撤销或“查看暂不采用内容”。"
+    }
+  ],
+  "overall_action_matrix_conclusion": "核心动作方向成立，但需要把工程词改成教师语言，并为采纳、锁定、回填、暂不采用补齐状态反馈和撤销。"
+}
